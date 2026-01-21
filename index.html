@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Save Energy Systems | AI-Driven Energy Management</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+      /* Critical Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+      
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow-x: hidden;
+        -webkit-text-size-adjust: 100%;
+      }
+      
+      :root {
+        --prussian-blue: #003153;
+        --prussian-blue-light: #0a4d7a;
+        --prussian-blue-dark: #001f35;
+        --accent-blue: #0066cc;
+        --text-primary: #1a1a1a;
+        --text-secondary: #4a5568;
+        --text-muted: #718096;
+        --bg-white: #ffffff;
+        --bg-light: #f7fafc;
+        --bg-lighter: #edf2f7;
+        --border-light: #e2e8f0;
+        --success-green: #10b981;
+      }
+
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text-primary);
+        background-color: var(--bg-white);
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-size: 17px;
+      }
+
+      /* Typography - Clean, Scannable for Executives */
+      h1, h2, h3, h4, h5, h6 {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        line-height: 1.2;
+      }
+
+      h1 { font-size: 3.5rem; font-weight: 800; }
+      h2 { font-size: 2.5rem; font-weight: 700; }
+      h3 { font-size: 1.75rem; font-weight: 600; }
+      h4 { font-size: 1.35rem; font-weight: 600; }
+
+      @media (max-width: 768px) {
+        h1 { font-size: 2.25rem; }
+        h2 { font-size: 1.85rem; }
+        h3 { font-size: 1.45rem; }
+        h4 { font-size: 1.15rem; }
+        body { font-size: 16px; }
+      }
+
+      .text-prussian { color: var(--prussian-blue) !important; }
+      .text-secondary { color: var(--text-secondary); }
+      .text-muted { color: var(--text-muted); }
+
+      /* Header - Minimal, Professional */
+      .site-header {
+        background: var(--bg-white);
+        border-bottom: 1px solid var(--border-light);
+        padding: 1.5rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        transition: box-shadow 0.3s ease;
+      }
+
+      .site-header.scrolled {
+        box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .brand-name {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--prussian-blue);
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+
+      .brand-tagline {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        font-weight: 400;
+        line-height: 1.3;
+        max-width: 280px;
+      }
+
+      .brand-motto {
+        font-size: 0.75rem;
+        color: var(--prussian-blue);
+        font-weight: 600;
+        font-style: italic;
+        margin-top: 2px;
+      }
+
+      @media (max-width: 768px) {
+        .brand-name { font-size: 1.25rem; }
+        .brand-tagline { font-size: 0.7rem; max-width: 240px; }
+        .brand-motto { font-size: 0.7rem; }
+      }
+
+      /* Navigation - Minimal for Executives */
+      .main-nav {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: color 0.2s;
+        padding: 0.5rem 0;
+      }
+
+      .nav-link:hover {
+        color: var(--prussian-blue);
+      }
+
+      .nav-cta {
+        background: var(--prussian-blue);
+        color: white;
+        padding: 0.65rem 1.5rem;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s;
+        border: none;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .nav-cta:hover {
+        background: var(--prussian-blue-light);
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0,49,83,0.25);
+      }
+
+      @media (max-width: 992px) {
+        .main-nav { display: none; }
+      }
+
+      /* Hero - Trust & Clarity First */
+      .hero {
+        padding: 5rem 0 6rem 0;
+        background: linear-gradient(180deg, var(--bg-white) 0%, var(--bg-light) 100%);
+      }
+
+      .hero-content {
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: white;
+        border: 1px solid var(--border-light);
+        padding: 0.5rem 1.25rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+      }
+
+      .hero-title {
+        font-size: 3.75rem;
+        font-weight: 800;
+        line-height: 1.15;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.03em;
+      }
+
+      .hero-title-main {
+        font-size: 3.25rem;
+        text-transform: uppercase;
+        color: var(--prussian-blue);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        display: block;
+        line-height: 1.1;
+      }
+
+      .hero-title-since {
+        font-size: 2.5rem;
+        font-weight: 300;
+        color: var(--prussian-blue);
+        display: block;
+        margin-top: 0.75rem;
+        letter-spacing: 0.02em;
+      }
+
+      .hero-subtitle {
+        font-size: 1.35rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 3rem;
+        font-weight: 400;
+      }
+
+      @media (max-width: 768px) {
+        .hero { padding: 3rem 0 4rem 0; }
+        .hero-title { font-size: 2.25rem; }
+        .hero-title-main { font-size: 1.75rem; }
+        .hero-title-since { font-size: 1.5rem; margin-top: 0.5rem; }
+        .hero-subtitle { font-size: 1.1rem; }
+      }
+
+      /* Value Props - Quick Scan Format */
+      .value-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin: 4rem 0;
+      }
+
+      @media (max-width: 992px) {
+        .value-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 1.5rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .value-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+      }
+
+      .value-item {
+        text-align: center;
+        padding: 1.5rem;
+      }
+
+      .value-icon {
+        width: 64px;
+        height: 64px;
+        background: rgba(0,49,83,0.06);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.25rem auto;
+        font-size: 1.75rem;
+        color: var(--prussian-blue);
+      }
+
+      .value-item h4 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      .value-item p {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      /* Stats - Numbers First for CFOs */
+      .stats-section {
+        background: white;
+        padding: 4rem 0;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3rem;
+        text-align: center;
+      }
+
+      @media (max-width: 992px) {
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 2rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .stats-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+      }
+
+      .stat-card {
+        padding: 1.5rem;
+      }
+
+      .stat-number {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: var(--prussian-blue);
+        line-height: 1;
+        display: block;
+        margin-bottom: 0.75rem;
+        letter-spacing: -0.03em;
+      }
+
+      .stat-label {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+        line-height: 1.4;
+      }
+
+      /* Section Layout - Clean, Spacious */
+      .section {
+        padding: 5rem 0;
+      }
+
+      .section-header {
+        max-width: 800px;
+        margin: 0 auto 4rem auto;
+        text-align: center;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--text-primary);
+      }
+
+      .section-description {
+        font-size: 1.15rem;
+        color: var(--text-secondary);
+        line-height: 1.7;
+      }
+
+      @media (max-width: 768px) {
+        .section { padding: 3.5rem 0; }
+        .section-title { font-size: 1.85rem; }
+        .section-description { font-size: 1rem; }
+      }
+
+      /* Solution Cards - Scannable Format */
+      .solution-card {
+        background: white;
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        transition: all 0.3s ease;
+      }
+
+      .solution-card:hover {
+        border-color: var(--prussian-blue);
+        box-shadow: 0 8px 24px rgba(0,49,83,0.08);
+        transform: translateY(-2px);
+      }
+
+      .solution-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .solution-icon {
+        width: 56px;
+        height: 56px;
+        background: rgba(0,49,83,0.08);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        color: var(--prussian-blue);
+        flex-shrink: 0;
+      }
+
+      .solution-title-group h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.35rem;
+        font-weight: 700;
+      }
+
+      .solution-subtitle {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        font-style: italic;
+      }
+
+      .solution-description {
+        font-size: 1.05rem;
+        color: var(--text-secondary);
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+      }
+
+      .impact-metrics {
+        background: var(--bg-light);
+        border-left: 3px solid var(--prussian-blue);
+        padding: 1.5rem;
+        border-radius: 6px;
+        margin-top: 1.5rem;
+      }
+
+      .impact-metrics h5 {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--prussian-blue);
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .impact-metrics ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .impact-metrics li {
+        padding: 0.5rem 0 0.5rem 1.75rem;
+        position: relative;
+        color: var(--text-primary);
+        font-size: 0.98rem;
+        line-height: 1.6;
+      }
+
+      .impact-metrics li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--success-green);
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      .impact-metrics li strong {
+        color: var(--prussian-blue);
+        font-weight: 700;
+      }
+
+      .citation {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-style: italic;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-light);
+      }
+
+      /* Platform Highlight */
+      .platform-box {
+        background: linear-gradient(135deg, var(--prussian-blue) 0%, var(--prussian-blue-light) 100%);
+        color: white;
+        padding: 4rem;
+        border-radius: 16px;
+        margin: 3rem 0;
+      }
+
+      .platform-box h2 {
+        color: white;
+        font-size: 2.25rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .platform-box p {
+        font-size: 1.1rem;
+        opacity: 0.95;
+        line-height: 1.7;
+      }
+
+      .platform-features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 2.5rem;
+      }
+
+      .platform-feature {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .platform-feature i {
+        font-size: 1.5rem;
+        opacity: 0.9;
+        flex-shrink: 0;
+      }
+
+      .platform-feature div h4 {
+        color: white;
+        font-size: 1.1rem;
+        margin-bottom: 0.35rem;
+        font-weight: 600;
+      }
+
+      .platform-feature div p {
+        font-size: 0.95rem;
+        opacity: 0.85;
+        margin: 0;
+      }
+
+      @media (max-width: 768px) {
+        .platform-box { padding: 2.5rem 1.5rem; }
+      }
+
+      /* ROI Section - Financial Focus */
+      .roi-container {
+        background: white;
+        border: 2px solid var(--prussian-blue);
+        border-radius: 16px;
+        padding: 3rem;
+        margin: 3rem 0;
+      }
+
+      .roi-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .roi-header h3 {
+        font-size: 1.85rem;
+        color: var(--prussian-blue);
+        margin-bottom: 0.75rem;
+      }
+
+      .roi-header p {
+        font-size: 1.05rem;
+        color: var(--text-secondary);
+      }
+
+      .roi-breakdown {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .roi-item {
+        text-align: center;
+        padding: 1.5rem;
+        background: var(--bg-light);
+        border-radius: 10px;
+      }
+
+      .roi-value {
+        font-size: 2.25rem;
+        font-weight: 800;
+        color: var(--prussian-blue);
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      .roi-label {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+
+      .roi-total {
+        background: var(--prussian-blue);
+        color: white;
+        padding: 2.5rem;
+        border-radius: 12px;
+        text-align: center;
+      }
+
+      .roi-total h4 {
+        color: white;
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+        opacity: 0.9;
+      }
+
+      .roi-total .big-number {
+        font-size: 3.5rem;
+        font-weight: 900;
+        display: block;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.03em;
+      }
+
+      .roi-total .timeframe {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255,255,255,0.2);
+      }
+
+      /* CTA Section */
+      .cta-section {
+        background: var(--bg-light);
+        padding: 5rem 0;
+        text-align: center;
+      }
+
+      .cta-content {
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        background: var(--prussian-blue);
+        color: white;
+        padding: 1rem 2.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1.05rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s;
+        border: 2px solid var(--prussian-blue);
+      }
+
+      .btn-primary:hover {
+        background: var(--prussian-blue-light);
+        border-color: var(--prussian-blue-light);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0,49,83,0.25);
+      }
+
+      .btn-secondary {
+        background: white;
+        color: var(--prussian-blue);
+        padding: 1rem 2.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1.05rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s;
+        border: 2px solid var(--prussian-blue);
+      }
+
+      .btn-secondary:hover {
+        background: var(--prussian-blue);
+        color: white;
+      }
+
+      /* Footer - Minimal */
+      .site-footer {
+        background: var(--prussian-blue-dark);
+        color: rgba(255,255,255,0.8);
+        padding: 3rem 0 1.5rem 0;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 3rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-brand h4 {
+        color: white;
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+      }
+
+      .footer-brand p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        opacity: 0.8;
+      }
+
+      .footer-links h5 {
+        color: white;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+
+      .footer-links ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.65rem;
+      }
+
+      .footer-links a {
+        color: rgba(255,255,255,0.7);
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: color 0.2s;
+      }
+
+      .footer-links a:hover {
+        color: white;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255,255,255,0.1);
+        padding-top: 1.5rem;
+        text-align: center;
+        font-size: 0.9rem;
+        opacity: 0.7;
+      }
+
+      @media (max-width: 768px) {
+        .footer-content {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+      }
+
+      /* Utility Classes */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      @media (max-width: 768px) {
+        .container { padding: 0 1.25rem; }
+      }
+
+      /* Pilot Form Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.6);
+        animation: fadeIn 0.3s ease;
+      }
+
+      .modal.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .modal-content {
+        background-color: var(--bg-white);
+        margin: 3% auto;
+        padding: 0;
+        border-radius: 12px;
+        max-width: 700px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        animation: slideDown 0.3s ease;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      @keyframes slideDown {
+        from {
+          transform: translateY(-50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .modal-content {
+          margin: 5% 1rem;
+          max-width: calc(100% - 2rem);
+        }
+      }
+
+      .modal-header {
+        padding: 2rem;
+        border-bottom: 1px solid var(--border-light);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .modal-header h3 {
+        margin: 0;
+        color: var(--prussian-blue);
+        font-size: 1.75rem;
+      }
+
+      .modal-close {
+        background: none;
+        border: none;
+        font-size: 2rem;
+        color: var(--text-muted);
+        cursor: pointer;
+        padding: 0;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.2s;
+      }
+
+      .modal-close:hover {
+        background: var(--bg-light);
+        color: var(--text-primary);
+      }
+
+      .modal-body {
+        padding: 2rem;
+      }
+
+      .form-intro {
+        background: var(--bg-light);
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 2rem;
+      }
+
+      .form-intro p {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--text-secondary);
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        font-size: 0.95rem;
+      }
+
+      .form-group label .required {
+        color: #dc3545;
+        margin-left: 2px;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border-light);
+        border-radius: 6px;
+        font-size: 0.95rem;
+        font-family: 'Inter', sans-serif;
+        transition: all 0.2s;
+        background: white;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--prussian-blue);
+        box-shadow: 0 0 0 3px rgba(0,49,83,0.1);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      @media (max-width: 768px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .form-group small {
+        display: block;
+        margin-top: 0.35rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-style: italic;
+      }
+
+      .form-submit {
+        background: var(--prussian-blue);
+        color: white;
+        padding: 1rem 2.5rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1.05rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        width: 100%;
+        margin-top: 1rem;
+      }
+
+      .form-submit:hover {
+        background: var(--prussian-blue-light);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0,49,83,0.25);
+      }
+
+      .form-submit:active {
+        transform: translateY(0);
+      }
+
+      .form-success {
+        background: #d1fae5;
+        border: 1px solid #10b981;
+        color: #065f46;
+        padding: 1.5rem;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .form-success h4 {
+        margin: 0 0 0.5rem 0;
+        color: #065f46;
+      }
+
+      .form-success p {
+        margin: 0;
+      }
+
+      .bg-light { background: var(--bg-light); }
+      .mb-small { margin-bottom: 1rem; }
+      .mb-medium { margin-bottom: 2rem; }
+      .mb-large { margin-bottom: 3rem; }
+
+      /* List Styles */
+      .check-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .check-list li {
+        padding: 0.65rem 0 0.65rem 2rem;
+        position: relative;
+        font-size: 1.05rem;
+        line-height: 1.6;
+        color: var(--text-primary);
+      }
+
+      .check-list li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--success-green);
+        font-weight: 700;
+        font-size: 1.2rem;
+      }
+
+      /* Trust Badges */
+      .trust-bar {
+        background: white;
+        padding: 2rem 0;
+        border-top: 1px solid var(--border-light);
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .trust-items {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 3rem;
+        flex-wrap: wrap;
+      }
+
+      .trust-item {
+        text-align: center;
+        font-weight: 600;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+      }
+
+      .trust-item i {
+        font-size: 1.5rem;
+        color: var(--prussian-blue);
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Scroll to Top Button */
+      .scroll-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: var(--prussian-blue);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 1500;
+        box-shadow: 0 4px 12px rgba(0,49,83,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .scroll-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .scroll-to-top:hover {
+        background: var(--prussian-blue-light);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(0,49,83,0.4);
+      }
+
+      .scroll-to-top:active {
+        transform: translateY(-1px);
+      }
+
+      @media (max-width: 768px) {
+        .scroll-to-top {
+          bottom: 20px;
+          right: 20px;
+          width: 45px;
+          height: 45px;
+          font-size: 1.25rem;
+        }
+      }
+
+      .compliance-note {
+        background: rgba(0,49,83,0.05);
+        border-left: 3px solid var(--prussian-blue);
+        padding: 1.25rem 1.5rem;
+        border-radius: 6px;
+        margin: 2rem auto;
+        max-width: 800px;
+        text-align: left;
+      }
+
+      .compliance-note p {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--text-primary);
+      }
+
+      @media (max-width: 768px) {
+        .compliance-note {
+          margin: 1.5rem 0;
+          padding: 1rem;
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="brand">
+                    <div class="brand-name">Save Energy Systems</div>
+                    <div class="brand-tagline">AI-driven energy and facility management systems.</div>
+                    <div class="brand-motto">be smart, take control.</div>
+                </div>
+                <nav class="main-nav">
+                    <a href="#solutions" class="nav-link">Solutions</a>
+                    <a href="#platform" class="nav-link">Platform</a>
+                    <a href="#roi" class="nav-link">ROI Example</a>
+                    <a href="#pilot" class="nav-link">Pilot Program</a>
+                    <button onclick="openPilotForm()" class="nav-cta">Get Started</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="bi bi-shield-check"></i>
+                    Intelligence for Aging Buildings
+                </div>
+                
+                <h1 class="hero-title">
+                    <span class="hero-title-main">Designed for Retrofits. Built for Scale.</span>
+                    <span class="hero-title-since">Since 2012.</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Wireless, hardware-agnostic platform that adds intelligence to aging HVAC and building systems—without replacing equipment, rewiring, or downtime. Trusted by national brands for measurable energy savings, predictive maintenance, and ROI in under 3 months.
+                </p>
+
+                <div style="background: rgba(0,49,83,0.05); border-left: 3px solid var(--prussian-blue); padding: 1.25rem 1.5rem; border-radius: 6px; margin: 2rem auto; max-width: 800px; text-align: left;">
+                    <p style="margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--text-primary);">
+                        <strong style="color: var(--prussian-blue);">Compliance-Ready:</strong> The non-disruptive retrofit approach addresses growing compliance pressure from building emissions laws in New York (Local Law 97), Boston, Seattle, Denver, and Washington DC, where performance standards took effect in 2024–2025 with increasingly strict targets through 2030. SES helps building owners meet benchmarking and emissions reduction requirements without major capital projects.
+                    </p>
+                </div>
+
+                <div class="value-grid">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="bi bi-arrow-down-circle"></i>
+                        </div>
+                        <h4>15-30% Energy Reduction</h4>
+                        <p>Immediate HVAC optimization without capital spend</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="bi bi-tools"></i>
+                        </div>
+                        <h4>30-50% Fewer Service Calls</h4>
+                        <p>Predictive maintenance catches issues before failure</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <h4>Hours to Install</h4>
+                        <p>Wireless retrofit, no downtime, no rewiring</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h4>Under 3 Month ROI</h4>
+                        <p>Proven payback across national portfolios</p>
+                    </div>
+                </div>
+
+                <div class="cta-buttons">
+                    <button onclick="openPilotForm()" class="btn-primary">
+                        <i class="bi bi-clipboard-check"></i>
+                        Apply for Pilot Program
+                    </button>
+                    <a href="#roi" class="btn-secondary">
+                        <i class="bi bi-calculator"></i>
+                        See ROI Example
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+        <div class="container">
+            <div class="trust-items">
+                <div class="trust-item">
+                    <i class="bi bi-buildings"></i>
+                    National Portfolios
+                </div>
+                <div class="trust-item">
+                    <i class="bi bi-patch-check"></i>
+                    Hardware Agnostic
+                </div>
+                <div class="trust-item">
+                    <i class="bi bi-wifi"></i>
+                    Wireless Retrofit
+                </div>
+                <div class="trust-item">
+                    <i class="bi bi-file-earmark-check"></i>
+                    Emissions Compliance
+                </div>
+                <div class="trust-item">
+                    <i class="bi bi-unlock"></i>
+                    No Vendor Lock-in
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">40%</span>
+                    <div class="stat-label">of commercial energy is HVAC (DOE)</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">30%</span>
+                    <div class="stat-label">of HVAC runs in empty spaces (DOE)</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">25%</span>
+                    <div class="stat-label">of energy is unmanaged plug loads</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">$50K+</span>
+                    <div class="stat-label">average water damage claim</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">The SES System: Modular Intelligence</h2>
+                <p class="section-description">
+                    Start with what matters most to your buildings. Add modules as you scale. Every component feeds one unified platform.
+                </p>
+            </div>
+
+            <!-- Solution 1 -->
+            <div class="solution-card">
+                <div class="solution-header">
+                    <div class="solution-icon">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+                    <div class="solution-title-group">
+                        <h3>Full HVAC Intelligence</h3>
+                        <div class="solution-subtitle">Gateway + Thermostat + Supply + Zone Sensors</div>
+                    </div>
+                </div>
+                <p class="solution-description">
+                    Continuously monitors temperature, load, zone balance, and runtime. Automatically adjusts HVAC operation based on real conditions, not assumptions. Works with any brand or age of equipment—ideal for aging systems with manual or pneumatic controls.
+                </p>
+                <div class="impact-metrics">
+                    <h5>Typical Impact</h5>
+                    <ul>
+                        <li><strong>15 to 30% HVAC energy reduction</strong></li>
+                        <li><strong>20 to 40% fewer comfort complaints</strong></li>
+                        <li>Extended equipment life through reduced short-cycling</li>
+                        <li>Portfolio-wide visibility and control</li>
+                        <li>Supports ENERGY STAR certification and emissions benchmarking</li>
+                    </ul>
+                    <div class="citation">ASHRAE and U.S. DOE consistently show HVAC represents approximately 40% of commercial building energy use.</div>
+                </div>
+            </div>
+
+            <!-- Solution 2 -->
+            <div class="solution-card">
+                <div class="solution-header">
+                    <div class="solution-icon">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+                    <div class="solution-title-group">
+                        <h3>Occupancy Intelligence</h3>
+                        <div class="solution-subtitle">Gateway + Occupancy Sensors</div>
+                    </div>
+                </div>
+                <p class="solution-description">
+                    Adjusts HVAC operation based on actual occupancy, not fixed schedules. Eliminates waste during low-traffic periods, after-hours, and weekends. Especially valuable for offices, retail, and educational facilities.
+                </p>
+                <div class="impact-metrics">
+                    <h5>Typical Impact</h5>
+                    <ul>
+                        <li><strong>10 to 20% additional energy savings</strong> in intermittently occupied spaces</li>
+                        <li>Reduced after-hours and weekend waste</li>
+                        <li>Real-time space utilization data</li>
+                    </ul>
+                    <div class="citation">According to DOE studies, up to 30% of commercial HVAC runtime occurs in unoccupied spaces.</div>
+                </div>
+            </div>
+
+            <!-- Solution 3 -->
+            <div class="solution-card">
+                <div class="solution-header">
+                    <div class="solution-icon">
+                        <i class="bi bi-plug"></i>
+                    </div>
+                    <div class="solution-title-group">
+                        <h3>Smart Socket Control</h3>
+                        <div class="solution-subtitle">Gateway + Smart Sockets</div>
+                    </div>
+                </div>
+                <p class="solution-description">
+                    Automatically manages plug loads, screens, media, and equipment. Eliminates phantom loads and provides instant visibility into previously hidden energy waste across your portfolio.
+                </p>
+                <div class="impact-metrics">
+                    <h5>Typical Impact</h5>
+                    <ul>
+                        <li><strong>5 to 10% total building energy savings</strong></li>
+                        <li>Immediate visibility into hidden plug-load waste</li>
+                        <li>Automated shutdown during off-hours</li>
+                    </ul>
+                    <div class="citation">Plug loads account for approximately 25% of commercial electricity use and are among the least managed.</div>
+                </div>
+            </div>
+
+            <!-- Solution 4 -->
+            <div class="solution-card">
+                <div class="solution-header">
+                    <div class="solution-icon">
+                        <i class="bi bi-droplet-half"></i>
+                    </div>
+                    <div class="solution-title-group">
+                        <h3>Water Leak Detection</h3>
+                        <div class="solution-subtitle">Gateway + Water Leak Sensors</div>
+                    </div>
+                </div>
+                <p class="solution-description">
+                    Detects leaks early before they become insurance claims, facility shutdowns, or capital emergencies. Critical for mechanical rooms, restrooms, kitchens, and rooftop equipment.
+                </p>
+                <div class="impact-metrics">
+                    <h5>Why It Matters</h5>
+                    <ul>
+                        <li>Average commercial water damage claims <strong>exceed $50,000 per incident</strong></li>
+                        <li><strong>One avoided event pays for the entire system</strong></li>
+                        <li>Reduces insurance premiums and risk exposure</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Section -->
+    <section id="platform" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">One Platform. Complete Visibility.</h2>
+                <p class="section-description">
+                    Every sensor, every device, every building feeds into the SES Platform—a single unified system designed for portfolio-wide analytics and control.
+                </p>
+            </div>
+
+            <div class="platform-box">
+                <h2><i class="bi bi-diagram-3 me-2"></i> SES Platform</h2>
+                <p>
+                    Real-time performance monitoring, energy analytics, and operational insights for facility managers and leadership. Hardware-agnostic integration with existing BMS and control systems.
+                </p>
+                
+                <div class="platform-features">
+                    <div class="platform-feature">
+                        <i class="bi bi-graph-up"></i>
+                        <div>
+                            <h4>Real-Time Analytics & Control</h4>
+                            <p>Instant visibility into energy use, system performance, and operational anomalies</p>
+                        </div>
+                    </div>
+                    <div class="platform-feature">
+                        <i class="bi bi-buildings"></i>
+                        <div>
+                            <h4>Portfolio Reporting</h4>
+                            <p>Consolidated data across all sites for executive and CFO dashboards</p>
+                        </div>
+                    </div>
+                    <div class="platform-feature">
+                        <i class="bi bi-bezier2"></i>
+                        <div>
+                            <h4>System Integration</h4>
+                            <p>Works with existing BMS, CMMS, and facility management platforms</p>
+                        </div>
+                    </div>
+                    <div class="platform-feature">
+                        <i class="bi bi-shield-lock"></i>
+                        <div>
+                            <h4>Secure & Scalable</h4>
+                            <p>Enterprise-grade security with unlimited scalability</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Predictive Maintenance -->
+            <div class="solution-card" style="margin-top: 3rem;">
+                <div class="solution-header">
+                    <div class="solution-icon">
+                        <i class="bi bi-clipboard-data"></i>
+                    </div>
+                    <div class="solution-title-group">
+                        <h3>SmartPM™ Predictive Maintenance</h3>
+                        <div class="solution-subtitle">Optional. Powerful. Proven.</div>
+                    </div>
+                </div>
+                <p class="solution-description">
+                    Most facility maintenance is reactive and expensive. SmartPM™ uses behavioral analytics to identify HVAC issues before they become failures, turning maintenance from overhead into predictable operational expense.
+                </p>
+                <div class="impact-metrics">
+                    <h5>Typical Outcomes</h5>
+                    <ul>
+                        <li><strong>30 to 50% reduction in emergency service calls</strong></li>
+                        <li><strong>10 to 20% lower overall maintenance spend</strong></li>
+                        <li>Fewer catastrophic failures and unplanned capital expenses</li>
+                        <li>Extended equipment life and improved tenant satisfaction</li>
+                    </ul>
+                    <div class="citation">Industry benchmarks from IFMA and McKinsey consistently show predictive maintenance reduces unplanned downtime by 30 to 50%.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Section -->
+    <section id="roi" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">By the Numbers: 25,000 sq ft Building</h2>
+                <p class="section-description">
+                    Conservative assumptions based on widely cited industry data. Your actual results may vary based on building age, occupancy patterns, and current efficiency.
+                </p>
+            </div>
+
+            <div class="roi-container">
+                <div class="roi-header">
+                    <h3>Baseline Assumptions</h3>
+                    <p>Annual energy spend: $2.00 to $2.50 per sq ft | Total: $50,000 to $62,500 | HVAC = ~40%</p>
+                </div>
+
+                <div class="roi-breakdown">
+                    <div class="roi-item">
+                        <span class="roi-value">$3K - $7.5K</span>
+                        <div class="roi-label">HVAC Savings<br>(15-30% reduction)</div>
+                    </div>
+                    <div class="roi-item">
+                        <span class="roi-value">$2K - $4K</span>
+                        <div class="roi-label">Occupancy + Plug Load Savings</div>
+                    </div>
+                    <div class="roi-item">
+                        <span class="roi-value">$2K - $5K</span>
+                        <div class="roi-label">Maintenance & Avoided Service Costs</div>
+                    </div>
+                </div>
+
+                <div class="roi-total">
+                    <h4>Total Annual Impact per Location</h4>
+                    <span class="big-number">$7,000 - $15,000</span>
+                    <div class="timeframe">Typical ROI: Under 3 Months</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="pilot" class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="mb-medium">Start with a Low-Risk Pilot</h2>
+                <p class="section-description">
+                    Qualified buildings can begin with a pilot installation to validate savings, prove performance, and build internal alignment. If it doesn't deliver measurable value, you don't scale.
+                </p>
+                
+                <div class="cta-buttons">
+                    <button onclick="openPilotForm()" class="btn-primary">
+                        <i class="bi bi-clipboard-check"></i>
+                        Apply for Pilot Program
+                    </button>
+                    <a href="tel:6175644800" class="btn-secondary">
+                        <i class="bi bi-telephone"></i>
+                        Call (617) 564-4800
+                    </a>
+                </div>
+
+                <p style="margin-top: 2rem; color: var(--text-muted); font-size: 0.95rem;">
+                    <strong>Who We Serve:</strong> Facility Managers, Building Owners, CFOs, Property Management Firms, and National Portfolio Operators
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h4>Save Energy Systems</h4>
+                    <p>AI-driven energy and facility management systems for existing commercial buildings. Designed for retrofits. Built for scale. Since 2012.</p>
+                    <p style="margin-top: 1.5rem; font-weight: 600; font-style: italic;">be smart, take control.</p>
+                    
+                    <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+                        <h5 style="color: white; font-size: 1rem; margin-bottom: 1rem;">Get in Touch</h5>
+                        <p style="margin-bottom: 0.75rem;">
+                            <i class="bi bi-telephone me-2"></i>
+                            <a href="tel:6175644800" style="font-size: 1.1rem; font-weight: 600;">(617) 564-4800</a>
+                        </p>
+                        <p style="margin-bottom: 0;">
+                            <i class="bi bi-envelope me-2"></i>
+                            <a href="mailto:sales@saveenergysystems.com" style="font-size: 1.1rem; font-weight: 600;">sales@saveenergysystems.com</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h5>Solutions</h5>
+                    <ul>
+                        <li><a href="#solutions">HVAC Intelligence</a></li>
+                        <li><a href="#solutions">Occupancy Sensors</a></li>
+                        <li><a href="#solutions">Smart Sockets</a></li>
+                        <li><a href="#solutions">Water Leak Detection</a></li>
+                        <li><a href="#platform">SES Platform</a></li>
+                        <li><a href="#platform">SmartPM™</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>Get Started</h5>
+                    <ul>
+                        <li><a href="#pilot"><strong>Apply for Pilot Program</strong></a></li>
+                        <li><a href="#roi">ROI Example</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2024 Save Energy Systems. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- Pilot Program Form Modal -->
+    <div id="pilotModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Pilot Program Application</h3>
+                <button class="modal-close" onclick="closePilotForm()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-intro">
+                    <p><strong>Qualify for a Low-Risk Pilot Installation</strong><br>
+                    Help us understand your building and energy management needs. Our team will review your submission and contact you within 1-2 business days to discuss pilot eligibility.</p>
+                </div>
+
+                <form id="pilotForm" onsubmit="submitPilotForm(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name <span class="required">*</span></label>
+                            <input type="text" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name <span class="required">*</span></label>
+                            <input type="text" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Title/Role <span class="required">*</span></label>
+                        <select name="role" required>
+                            <option value="">Select your role...</option>
+                            <option value="facility-manager">Facility Manager</option>
+                            <option value="cfo">CFO / Finance Executive</option>
+                            <option value="building-owner">Building Owner</option>
+                            <option value="property-manager">Property Manager</option>
+                            <option value="operations-director">Director of Operations</option>
+                            <option value="vp-real-estate">VP of Real Estate</option>
+                            <option value="energy-manager">Energy Manager</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Company/Organization <span class="required">*</span></label>
+                            <input type="text" name="company" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email <span class="required">*</span></label>
+                            <input type="email" name="email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone <span class="required">*</span></label>
+                        <input type="tel" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Building Location (City, State) <span class="required">*</span></label>
+                        <input type="text" name="location" required placeholder="e.g., Boston, MA">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Building Square Footage <span class="required">*</span></label>
+                            <select name="squareFootage" required>
+                                <option value="">Select range...</option>
+                                <option value="10000-25000">10,000 - 25,000 sq ft</option>
+                                <option value="25000-50000">25,000 - 50,000 sq ft</option>
+                                <option value="50000-100000">50,000 - 100,000 sq ft</option>
+                                <option value="100000-250000">100,000 - 250,000 sq ft</option>
+                                <option value="250000+">250,000+ sq ft</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Building Type <span class="required">*</span></label>
+                            <select name="buildingType" required>
+                                <option value="">Select type...</option>
+                                <option value="office">Office</option>
+                                <option value="retail">Retail</option>
+                                <option value="industrial">Industrial/Warehouse</option>
+                                <option value="multifamily">Multifamily Residential</option>
+                                <option value="education">Educational</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="hospitality">Hospitality</option>
+                                <option value="mixed-use">Mixed-Use</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Age of HVAC System <span class="required">*</span></label>
+                        <select name="hvacAge" required>
+                            <option value="">Select age...</option>
+                            <option value="0-5">0-5 years</option>
+                            <option value="5-10">5-10 years</option>
+                            <option value="10-15">10-15 years</option>
+                            <option value="15-20">15-20 years</option>
+                            <option value="20+">20+ years</option>
+                            <option value="unknown">Unknown</option>
+                        </select>
+                        <small>Older systems often see the highest ROI from SES retrofits</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Number of Buildings in Portfolio</label>
+                        <select name="portfolioSize">
+                            <option value="">Select...</option>
+                            <option value="1">1 (Single Building)</option>
+                            <option value="2-5">2-5 Buildings</option>
+                            <option value="6-10">6-10 Buildings</option>
+                            <option value="11-25">11-25 Buildings</option>
+                            <option value="26-50">26-50 Buildings</option>
+                            <option value="50+">50+ Buildings</option>
+                        </select>
+                        <small>Multi-building portfolios can pilot one location and scale</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Energy Challenges (Select primary concern) <span class="required">*</span></label>
+                        <select name="primaryChallenge" required>
+                            <option value="">Select...</option>
+                            <option value="high-costs">High energy costs</option>
+                            <option value="aging-equipment">Aging HVAC equipment / frequent breakdowns</option>
+                            <option value="comfort-complaints">Tenant comfort complaints</option>
+                            <option value="no-visibility">Lack of visibility into energy use</option>
+                            <option value="compliance">Emissions compliance requirements</option>
+                            <option value="reactive-maintenance">Reactive maintenance (too many emergency calls)</option>
+                            <option value="budget-constraints">Budget constraints for capital upgrades</option>
+                            <option value="multiple">Multiple challenges</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Annual Energy Spend (if known)</label>
+                        <input type="text" name="energySpend" placeholder="e.g., $50,000">
+                        <small>Optional but helps us calculate potential savings</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Timeline for Decision</label>
+                        <select name="timeline">
+                            <option value="">Select...</option>
+                            <option value="immediate">Immediate (ready to start)</option>
+                            <option value="1-3-months">1-3 months</option>
+                            <option value="3-6-months">3-6 months</option>
+                            <option value="6-12-months">6-12 months</option>
+                            <option value="exploring">Just exploring options</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Additional Information</label>
+                        <textarea name="additionalInfo" placeholder="Tell us more about your building challenges, compliance requirements, or specific goals..."></textarea>
+                    </div>
+
+                    <button type="submit" class="form-submit">
+                        <i class="bi bi-send"></i> Submit Application
+                    </button>
+                </form>
+
+                <div id="formSuccess" class="form-success" style="display: none;">
+                    <h4><i class="bi bi-check-circle"></i> Application Submitted!</h4>
+                    <p>Thank you for your interest in the SES Pilot Program. Our team will review your submission and contact you within 1-2 business days.</p>
+                    <button onclick="closePilotForm()" class="btn-secondary" style="margin-top: 1rem; width: auto; padding: 0.75rem 2rem;">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Header scroll effect
+        const header = document.querySelector('.site-header');
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', () => {
+            // Header shadow
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Scroll to top button visibility
+            if (window.scrollY > 400) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Scroll to top functionality
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Pilot form modal functions
+        function openPilotForm() {
+            document.getElementById('pilotModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePilotForm() {
+            document.getElementById('pilotModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            // Reset form after closing
+            setTimeout(() => {
+                document.getElementById('pilotForm').reset();
+                document.getElementById('pilotForm').style.display = 'block';
+                document.getElementById('formSuccess').style.display = 'none';
+            }, 300);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('pilotModal');
+            if (event.target === modal) {
+                closePilotForm();
+            }
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closePilotForm();
+            }
+        });
+
+        // Form submission
+        function submitPilotForm(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Log data (in production, this would send to your backend)
+            console.log('Pilot Program Application:', data);
+            
+            // Show success message
+            document.getElementById('pilotForm').style.display = 'none';
+            document.getElementById('formSuccess').style.display = 'block';
+            
+            // In production, you would send this data to your server:
+            // fetch('/api/pilot-application', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify(data)
+            // });
+        }
+    </script>
+</body>
+</html>
